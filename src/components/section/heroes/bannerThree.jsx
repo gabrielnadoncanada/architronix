@@ -1,0 +1,36 @@
+import React from "react";
+import TextTyped from "../../ui/textTyped";
+import Link from "next/link";
+import ButtonFill from "@/components/ui/buttons/buttonFill";
+import RightArrow from "@/assets/icons/rightArrow";
+
+const BannerThree = ({ data }) => {
+  return (
+    <div className="relative overflow-x-hidden">
+      <div className="bg-hero-section h-screen bg-cover bg-center bg-no-repeat">
+        <video autoPlay loop muted className="absolute inset-0 h-screen w-full object-cover">
+          <source src={data.videoSrc} type="video/mp4" />
+        </video>
+        <div className="container">
+          <div className="absolute top-1/2 -translate-y-1/2">
+            <h1 className="font-extrabold leading-[90%] text-white [font-size:_clamp(60px,10vw,150px)]">
+              {data.title} <br />
+              <TextTyped
+                text={data.typedTexts}
+              />
+            </h1>
+            <Link href={data.buttonLink} className="mt-16 inline-block">
+              <ButtonFill
+                className={`border-secondary px-4 text-primary-foreground after:left-0 after:bg-secondary hover:text-secondary-foreground sm:px-10`}>
+                {" "}
+                {data.buttonText} <RightArrow width={"35"} height={"22"} />{" "}
+              </ButtonFill>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BannerThree;
